@@ -1,131 +1,169 @@
-const botaoEscolher = document.getElementById("botaoEscolher");
-const botaoVoltar = document.getElementById("botaoVoltar");
 
-const botoesOpcoes = document.querySelectorAll(".opcao");
-const mensagem = document.getElementById("mensagem");
+document.addEventListener("DOMContentLoaded", () => {
 
-let personagemSelecionado = false;
-let temporizadorMensagem;
+    // =====================================
+    // ELEMENTOS
+    // =====================================
 
+    const botaoEscolher = document.getElementById("botaoEscolher");
+    const botaoVoltar = document.getElementById("botaoVoltar");
 
-// =====================================
-// EXIBIR MENSAGENS
-// =====================================
+    const botoesOpcoes = document.querySelectorAll(".opcao");
+    const mensagem = document.getElementById("mensagem");
 
-function mostrarMensagem(texto) {
+    let temporizadorMensagem;
 
-    mensagem.textContent = texto;
+    // =====================================
+    // DADOS DO PERSONAGEM
+    // =====================================
 
-    mensagem.classList.add("visivel");
+    const personagem = {
+        id: "vilao2",
+        nome: "Kharzûl",
+        titulo: "O Rei dos Mortos",
+        ataque: 100,
+        defesa: 100,
+        vida: 2000
+    };
 
-    clearTimeout(temporizadorMensagem);
+    // =====================================
+    // EXIBIR MENSAGENS
+    // =====================================
 
-    temporizadorMensagem = setTimeout(() => {
+    function mostrarMensagem(texto) {
 
-        mensagem.classList.remove("visivel");
+        if (!mensagem) return;
 
-    }, 2500);
+        mensagem.textContent = texto;
 
-}
+        mensagem.classList.add("visivel");
 
+        clearTimeout(temporizadorMensagem);
 
-// =====================================
-// ESCOLHER PERSONAGEM
-// =====================================
-
-botaoEscolher.addEventListener("click", () => {
-
-    personagemSelecionado = !personagemSelecionado;
-
-    if (personagemSelecionado) {
-
-        botaoEscolher.textContent = "Selecionado!";
-
-        botaoEscolher.classList.add("selecionado");
-
-        mostrarMensagem("Vilão selecionado!");
-
-    } else {
-
-        botaoEscolher.textContent = "Escolher";
-
-        botaoEscolher.classList.remove("selecionado");
-
-        mostrarMensagem("Seleção cancelada.");
+        temporizadorMensagem = setTimeout(() => {
+            mensagem.classList.remove("visivel");
+        }, 2500);
 
     }
 
-    window.dispatchEvent(
+    // =====================================
+    // ESCOLHER PERSONAGEM
+    // =====================================
 
-        new CustomEvent("vilao:selection", {
+    if (botaoEscolher) {
 
-            detail: {
-                personagem: "vilao2",
-                selecionado: personagemSelecionado
-            }
+        botaoEscolher.addEventListener("click", () => {
 
-        })
+            // Salvar personagem selecionado
 
-    );
+            localStorage.setItem(
+                "personagemSelecionadoId",
+                personagem.id
+            );
 
-});
+            localStorage.setItem(
+                "personagemSelecionadoNome",
+                personagem.nome
+            );
 
+            localStorage.setItem(
+                "personagemSelecionadoTitulo",
+                personagem.titulo
+            );
 
-// =====================================
-// OPÇÕES DO PERSONAGEM
-// =====================================
+            localStorage.setItem(
+                "personagemSelecionadoAtaque",
+                personagem.ataque
+            );
 
-botoesOpcoes.forEach((botao) => {
+            localStorage.setItem(
+                "personagemSelecionadoDefesa",
+                personagem.defesa
+            );
 
-    botao.addEventListener("click", () => {
+            localStorage.setItem(
+                "personagemSelecionadoVida",
+                personagem.vida
+            );
 
-        const menu = botao.dataset.menu;
+            // Disparar evento de seleção
 
-        const nomes = {
+            window.dispatchEvent(
+                new CustomEvent("vilao:selection", {
+                    detail: {
+                        personagem: personagem.id,
+                        nome: personagem.nome,
+                        selecionado: true
+                    }
+                })
+            );
 
-            habilidades: "Árvore de habilidades",
+            // Atualizar botão
 
-            armas: "Troca de arma",
+            botaoEscolher.textContent = "Carregando...";
 
-            estilos: "Troca de estilo"
+            botaoEscolher.classList.add("selecionado");
 
-        };
+            botaoEscolher.disabled = true;
 
-        mostrarMensagem(nomes[menu]);
+            // Redirecionar para a tela de carregamento
 
-        window.dispatchEvent(
+            window.location.href =
+                "./ArenasVilao/CarregamentoViloes.html";
 
-            new CustomEvent("vilao:open-menu", {
+        });
 
-                detail: {
+    }
 
-                    personagem: "vilao2",
+    // =====================================
+    // OPÇÕES DO PERSONAGEM
+    // =====================================
 
-                    menu: menu
+    botoesOpcoes.forEach((botao) => {
 
-                }
+        botao.addEventListener("click", () => {
 
-            })
+            const menu = botao.dataset.menu;
 
-        );
+            const nomes = {
+
+                habilidades: "Árvore de habilidades",
+
+                armas: "Troca de arma",
+
+                estilos: "Troca de estilo"
+
+            };
+
+            mostrarMensagem(
+                nomes[menu] || "Opção selecionada"
+            );
+
+            window.dispatchEvent(
+                new CustomEvent("vilao:open-menu", {
+                    detail: {
+                        personagem: personagem.id,
+                        menu: menu
+                    }
+                })
+            );
+
+        });
 
     });
 
-});
+    // =====================================
+    // BOTÃO VOLTAR
+    // =====================================
 
+    if (botaoVoltar) {
 
-// =====================================
-// BOTÃO VOLTAR
-// =====================================
+        botaoVoltar.addEventListener("click", () => {
 
-botaoVoltar.addEventListener("click", () => {
+            window.location.href = "./TelaViloes.html";
 
-    window.dispatchEvent(
+        });
 
-        new CustomEvent("vilao:back")
-
-    );
-
-    mostrarMensagem("Voltando à seleção de personagens...");
+    }
 
 });

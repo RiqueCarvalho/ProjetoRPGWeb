@@ -1,131 +1,141 @@
-const botaoEscolher = document.getElementById("botaoEscolher");
-const botaoVoltar = document.getElementById("botaoVoltar");
 
-const botoesOpcoes = document.querySelectorAll(".opcao");
-const mensagem = document.getElementById("mensagem");
+document.addEventListener("DOMContentLoaded", () => {
 
-let personagemSelecionado = false;
-let temporizadorMensagem;
+    const botaoEscolher = document.getElementById("botaoEscolher");
+    const botaoVoltar = document.getElementById("botaoVoltar");
 
+    const botoesOpcoes = document.querySelectorAll(".opcao");
+    const mensagem = document.getElementById("mensagem");
 
-// =====================================
-// EXIBIR MENSAGENS
-// =====================================
+    let temporizadorMensagem;
 
-function mostrarMensagem(texto) {
+    // =====================================
+    // DADOS DO PERSONAGEM
+    // =====================================
 
-    mensagem.textContent = texto;
+    const personagem = {
+        id: "ragnar",
+        nome: "Ragnar"
+    };
 
-    mensagem.classList.add("visivel");
+    // =====================================
+    // EXIBIR MENSAGENS
+    // =====================================
 
-    clearTimeout(temporizadorMensagem);
+    function mostrarMensagem(texto) {
 
-    temporizadorMensagem = setTimeout(() => {
+        if (!mensagem) return;
 
-        mensagem.classList.remove("visivel");
+        mensagem.textContent = texto;
+        mensagem.classList.add("visivel");
 
-    }, 2500);
+        clearTimeout(temporizadorMensagem);
 
-}
-
-
-// =====================================
-// ESCOLHER PERSONAGEM
-// =====================================
-
-botaoEscolher.addEventListener("click", () => {
-
-    personagemSelecionado = !personagemSelecionado;
-
-    if (personagemSelecionado) {
-
-        botaoEscolher.textContent = "Selecionado!";
-
-        botaoEscolher.classList.add("selecionado");
-
-        mostrarMensagem("Ragnar selecionado!");
-
-    } else {
-
-        botaoEscolher.textContent = "Escolher";
-
-        botaoEscolher.classList.remove("selecionado");
-
-        mostrarMensagem("Seleção cancelada.");
+        temporizadorMensagem = setTimeout(() => {
+            mensagem.classList.remove("visivel");
+        }, 2500);
 
     }
 
-    window.dispatchEvent(
+    // =====================================
+    // ESCOLHER PERSONAGEM
+    // =====================================
 
-        new CustomEvent("ragnar:selection", {
+    if (botaoEscolher) {
 
-            detail: {
-                personagem: "ragnar",
-                selecionado: personagemSelecionado
-            }
+        botaoEscolher.addEventListener("click", () => {
 
-        })
+            // SALVAR PERSONAGEM SELECIONADO
 
-    );
+            localStorage.setItem(
+                "personagemSelecionadoId",
+                personagem.id
+            );
 
-});
+            localStorage.setItem(
+                "personagemSelecionadoNome",
+                personagem.nome
+            );
 
+            // DISPARAR EVENTO DE SELEÇÃO
 
-// =====================================
-// OPÇÕES DO PERSONAGEM
-// =====================================
+            window.dispatchEvent(
+                new CustomEvent("ragnar:selection", {
+                    detail: {
+                        personagem: personagem.id,
+                        selecionado: true
+                    }
+                })
+            );
 
-botoesOpcoes.forEach((botao) => {
+            // ATUALIZAR BOTÃO
 
-    botao.addEventListener("click", () => {
+            botaoEscolher.textContent = "Carregando...";
+            botaoEscolher.classList.add("selecionado");
+            botaoEscolher.disabled = true;
 
-        const menu = botao.dataset.menu;
+            // REDIRECIONAR PARA CARREGAMENTO
 
-        const nomes = {
+            window.location.href =
+                "./ArenasVilao/CarregamentoViloes.html";
 
-            habilidades: "Árvore de habilidades",
+        });
 
-            armas: "Troca de arma",
+    }
 
-            estilos: "Troca de estilo"
+    // =====================================
+    // OPÇÕES DO PERSONAGEM
+    // =====================================
 
-        };
+    botoesOpcoes.forEach((botao) => {
 
-        mostrarMensagem(nomes[menu]);
+        botao.addEventListener("click", () => {
 
-        window.dispatchEvent(
+            const menu = botao.dataset.menu;
 
-            new CustomEvent("ragnar:open-menu", {
+            const nomes = {
 
-                detail: {
+                habilidades: "Árvore de habilidades",
 
-                    personagem: "ragnar",
+                armas: "Troca de arma",
 
-                    menu: menu
+                estilos: "Troca de estilo"
 
-                }
+            };
 
-            })
+            mostrarMensagem(
+                nomes[menu] || "Opção selecionada"
+            );
 
-        );
+            window.dispatchEvent(
+                new CustomEvent("ragnar:open-menu", {
+                    detail: {
+                        personagem: personagem.id,
+                        menu: menu
+                    }
+                })
+            );
+
+        });
 
     });
 
-});
+    // =====================================
+    // BOTÃO VOLTAR
+    // =====================================
 
+    if (botaoVoltar) {
 
-// =====================================
-// BOTÃO VOLTAR
-// =====================================
+        botaoVoltar.addEventListener("click", () => {
 
-botaoVoltar.addEventListener("click", () => {
+            window.dispatchEvent(
+                new CustomEvent("ragnar:back")
+            );
 
-    window.dispatchEvent(
+            window.location.href = "./TelaViloes.html";
 
-        new CustomEvent("ragnar:back")
+        });
 
-    );
-
-    mostrarMensagem("Voltando à seleção de personagens...");
+    }
 
 });

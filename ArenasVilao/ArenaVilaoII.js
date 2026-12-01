@@ -1,3 +1,4 @@
+
 document.addEventListener("DOMContentLoaded", () => {
   // =========================================
   // CONFIGURAÇÕES DA ARENA II
@@ -18,74 +19,56 @@ document.addEventListener("DOMContentLoaded", () => {
   // ELEMENTOS HTML
   // =========================================
 
-  const nomeUsuario = document.getElementById("nomeUsuario");
-  const moedasElemento = document.getElementById("moedas");
+  const $ = (id) => document.getElementById(id);
 
-  const nomeVilao = document.getElementById("nomeVilao");
-  const imagemVilao = document.getElementById("imagemVilao");
-  const vidaVilaoTexto = document.getElementById("vidaVilaoTexto");
-  const vidaVilaoBarra = document.getElementById("vidaVilaoBarra");
-  const ataqueVilao = document.getElementById("ataqueVilao");
-  const defesaVilao = document.getElementById("defesaVilao");
+  const nomeUsuario = $("nomeUsuario");
+  const moedasElemento = $("moedas");
 
-  const nomeHeroi = document.getElementById("nomeHeroi");
-  const imagemHeroi = document.getElementById("imagemHeroi");
-  const vidaHeroiTexto = document.getElementById("vidaHeroiTexto");
-  const vidaHeroiBarra = document.getElementById("vidaHeroiBarra");
-  const ataqueHeroi = document.getElementById("ataqueHeroi");
-  const defesaHeroi = document.getElementById("defesaHeroi");
+  const nomeVilao = $("nomeVilao");
+  const imagemVilao = $("imagemVilao");
+  const vidaVilaoTexto = $("vidaVilaoTexto");
+  const vidaVilaoBarra = $("vidaVilaoBarra");
+  const ataqueVilao = $("ataqueVilao");
+  const defesaVilao = $("defesaVilao");
 
-  const ladoVilao = document.getElementById("ladoVilao");
-  const ladoHeroi = document.getElementById("ladoHeroi");
+  const nomeHeroi = $("nomeHeroi");
+  const imagemHeroi = $("imagemHeroi");
+  const vidaHeroiTexto = $("vidaHeroiTexto");
+  const vidaHeroiBarra = $("vidaHeroiBarra");
+  const ataqueHeroi = $("ataqueHeroi");
+  const defesaHeroi = $("defesaHeroi");
 
-  const mensagemCombate = document.getElementById("mensagemCombate");
+  const ladoVilao = $("ladoVilao");
+  const ladoHeroi = $("ladoHeroi");
+  const mensagemCombate = $("mensagemCombate");
 
-  const btnAtacar = document.getElementById("btnAtacar");
-  const btnCurar = document.getElementById("btnCurar");
-  const quantidadePocao = document.getElementById("quantidadePocao");
+  const btnAtacar = $("btnAtacar");
+  const btnCurar = $("btnCurar");
+  const quantidadePocao = $("quantidadePocao");
+  const registroBatalha = $("registroBatalha");
 
-  const registroBatalha = document.getElementById("registroBatalha");
+  const resultadoBatalha = $("resultadoBatalha");
+  const tituloResultado = $("tituloResultado");
+  const textoResultado = $("textoResultado");
 
-  const resultadoBatalha = document.getElementById("resultadoBatalha");
-  const tituloResultado = document.getElementById("tituloResultado");
-  const textoResultado = document.getElementById("textoResultado");
-
-  const btnProxima = document.getElementById("btnProxima");
-  const btnReiniciar = document.getElementById("btnReiniciar");
-  const btnVoltarViloes = document.getElementById("btnVoltarViloes");
-  const btnVoltar = document.getElementById("btnVoltar");
-
-  const musicaArena = document.getElementById("musicaArena");
+  const btnProxima = $("btnProxima");
+  const btnReiniciar = $("btnReiniciar");
+  const btnVoltarViloes = $("btnVoltarViloes");
+  const btnVoltar = $("btnVoltar");
+  const musicaArena = $("musicaArena");
 
   const obrigatorios = [
-    nomeVilao,
-    imagemVilao,
-    nomeHeroi,
-    imagemHeroi,
-    vidaVilaoTexto,
-    vidaVilaoBarra,
-    vidaHeroiTexto,
-    vidaHeroiBarra,
-    ataqueVilao,
-    defesaVilao,
-    ataqueHeroi,
-    defesaHeroi,
-    btnAtacar,
-    btnCurar,
-    quantidadePocao,
-    registroBatalha,
-    resultadoBatalha,
-    tituloResultado,
-    textoResultado,
-    btnProxima,
-    btnReiniciar,
-    ladoVilao,
-    ladoHeroi,
-    mensagemCombate,
+    nomeVilao, imagemVilao, vidaVilaoTexto, vidaVilaoBarra,
+    ataqueVilao, defesaVilao, nomeHeroi, imagemHeroi,
+    vidaHeroiTexto, vidaHeroiBarra, ataqueHeroi, defesaHeroi,
+    ladoVilao, ladoHeroi, mensagemCombate, btnAtacar,
+    btnCurar, quantidadePocao, registroBatalha,
+    resultadoBatalha, tituloResultado, textoResultado,
+    btnProxima, btnReiniciar
   ];
 
-  if (obrigatorios.some((el) => !el)) {
-    console.error("Arena Vilão II: elementos HTML não encontrados.");
+  if (obrigatorios.some((elemento) => !elemento)) {
+    console.error("Arena Vilão II: faltam elementos obrigatórios no HTML.");
     return;
   }
 
@@ -98,12 +81,11 @@ document.addEventListener("DOMContentLoaded", () => {
       "nomeJogador",
       "apelidoJogador",
       "nomeUsuario",
-      "jogadorNome",
+      "jogadorNome"
     ];
 
     for (const chave of chaves) {
       const valor = localStorage.getItem(chave);
-
       if (valor && valor.trim()) return valor;
     }
 
@@ -115,13 +97,12 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   // =========================================
-  // ESTADO DO JOGO
+  // ESTADO E MOEDAS
   // =========================================
 
   function obterEstado() {
     try {
-      const salvo = localStorage.getItem("rpg_estado_v1");
-      return salvo ? JSON.parse(salvo) : null;
+      return JSON.parse(localStorage.getItem("rpg_estado_v1") || "null");
     } catch (erro) {
       console.warn("Erro ao carregar estado:", erro);
       return null;
@@ -136,10 +117,6 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   }
 
-  // =========================================
-  // MOEDAS
-  // =========================================
-
   function obterMoedas() {
     const estado = obterEstado();
 
@@ -152,7 +129,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
   function atualizarMoedas() {
     if (moedasElemento) {
-      moedasElemento.textContent = obterMoedas().toLocaleString("pt-BR");
+      moedasElemento.textContent =
+        obterMoedas().toLocaleString("pt-BR");
     }
   }
 
@@ -161,10 +139,12 @@ document.addEventListener("DOMContentLoaded", () => {
 
     if (estado) {
       estado.moedas = (Number(estado.moedas) || 0) + valor;
-
       salvarEstado(estado);
     } else {
-      localStorage.setItem("saldo", String(obterMoedas() + valor));
+      localStorage.setItem(
+        "saldo",
+        String(obterMoedas() + valor)
+      );
     }
 
     atualizarMoedas();
@@ -176,6 +156,11 @@ document.addEventListener("DOMContentLoaded", () => {
   // CATÁLOGO DE VILÕES
   // =========================================
 
+  // IMPORTANTE:
+  // Os IDs vilao1 e ragnar representam o Ragnar.
+  // O ID vilao2 representa Kharzûl.
+  // Os mesmos caminhos são usados na Arena I.
+
   const catalogoViloes = {
     ferrado: {
       id: "ferrado",
@@ -183,7 +168,7 @@ document.addEventListener("DOMContentLoaded", () => {
       imagem: "./vilao1.png",
       vida: 250,
       ataque: 35,
-      defesa: 15,
+      defesa: 15
     },
 
     klatos: {
@@ -192,7 +177,7 @@ document.addEventListener("DOMContentLoaded", () => {
       imagem: "./vilao2.png",
       vida: 300,
       ataque: 40,
-      defesa: 20,
+      defesa: 20
     },
 
     eocao1: {
@@ -201,17 +186,35 @@ document.addEventListener("DOMContentLoaded", () => {
       imagem: "./vilao3.png",
       vida: 350,
       ataque: 45,
-      defesa: 25,
+      defesa: 25
     },
 
     ragnar: {
       id: "ragnar",
       nome: "Ragnar, o Carniceiro",
-      imagem: "../Imagens/Elementos_gráficos/Barbaro.jpeg",
-      vida: 250,
+      imagem: "../Imagens/personagens/viloes/vilao1.png",
+      vida: 2500,
       ataque: 120,
-      defesa: 150,
+      defesa: 150
     },
+
+    vilao1: {
+      id: "vilao1",
+      nome: "Ragnar, o Carniceiro",
+      imagem: "../Imagens/personagens/viloes/vilao1.png",
+      vida: 2500,
+      ataque: 120,
+      defesa: 150
+    },
+
+    vilao2: {
+      id: "vilao2",
+      nome: "Kharzûl, o Rei dos Mortos",
+      imagem: "../Imagens/personagens/viloes/vilao2.png",
+      vida: 2000,
+      ataque: 100,
+      defesa: 100
+    }
   };
 
   // =========================================
@@ -227,54 +230,104 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   // =========================================
-  // VILÃO ESCOLHIDO PELO JOGADOR
+  // LER VALOR SALVO
+  // =========================================
+
+  function lerValorSalvo(chave) {
+    const valor = localStorage.getItem(chave);
+    if (!valor) return "";
+
+    try {
+      const objeto = JSON.parse(valor);
+
+      if (objeto && typeof objeto === "object") {
+        return (
+          objeto.id ||
+          objeto.personagem ||
+          objeto.nome ||
+          objeto.value ||
+          ""
+        );
+      }
+    } catch (erro) {
+      // Valor simples, não é JSON.
+    }
+
+    return valor;
+  }
+
+  // =========================================
+  // RECONHECER O VILÃO SELECIONADO
   // =========================================
 
   function obterVilaoSelecionado() {
-    let id = localStorage.getItem("personagemSelecionadoId");
+    const chaves = [
+      "personagemSelecionadoId",
+      "vilaoSelecionado",
+      "personagemVilaoSelecionado",
+      "vilaoEscolhido",
+      "vilaoAtual",
+      "personagemSelecionado",
+      "personagemSelecionadoNome"
+    ];
 
-    if (!id) {
-      const alternativas = [
-        "vilaoSelecionado",
-        "personagemVilaoSelecionado",
-        "vilaoEscolhido",
-        "vilaoAtual",
-        "personagemSelecionado",
-      ];
+    let identificador = "";
 
-      for (const chave of alternativas) {
-        const valor = localStorage.getItem(chave);
+    for (const chave of chaves) {
+      const valor = lerValorSalvo(chave);
 
-        if (valor) {
-          id = valor;
-          break;
-        }
+      if (valor) {
+        identificador = valor;
+        break;
       }
     }
 
-    if (!id) {
-      alert("Selecione um vilão antes de entrar na arena!");
-      location.href = "../TelaViloes.html";
+    if (!identificador) {
+      alert("Nenhum vilão foi selecionado. Escolha um vilão primeiro!");
+      window.location.href = "../TelaViloes.html";
       return null;
     }
 
-    const normalizado = normalizarTexto(id);
+    const id = normalizarTexto(identificador);
+
+    // IDs diretos.
+    if (id === "ragnar" || id === "vilao1") {
+      return { ...catalogoViloes.ragnar };
+    }
+
+    if (id === "vilao2" || id.includes("kharzul") ||
+      id.includes("reidosmortos")) {
+      return { ...catalogoViloes.vilao2 };
+    }
+
+    if (catalogoViloes[id]) {
+      return { ...catalogoViloes[id] };
+    }
+
+    // Reconhecimento por nome.
+    if (id.includes("ragnar")) {
+      return { ...catalogoViloes.ragnar };
+    }
+
+    if (id.includes("kharzul")) {
+      return { ...catalogoViloes.vilao2 };
+    }
 
     for (const chave in catalogoViloes) {
       const vilao = catalogoViloes[chave];
 
-      if (
-        normalizado === normalizarTexto(vilao.id) ||
-        normalizado === normalizarTexto(chave) ||
-        normalizado === normalizarTexto(vilao.nome)
-      ) {
+      if (id === normalizarTexto(vilao.nome)) {
         return { ...vilao };
       }
     }
 
-    alert("Vilão não encontrado. Selecione novamente!");
-    location.href = "../TelaViloes.html";
+    console.error("Identificador de vilão não reconhecido:", identificador);
 
+    alert(
+      `O vilão "${identificador}" não foi reconhecido. Volte e selecione novamente.`
+    );
+
+    window.location.href = "../TelaViloes.html";
     return null;
   }
 
@@ -289,67 +342,65 @@ document.addEventListener("DOMContentLoaded", () => {
       imagem: "../Imagens/Personagens/Arqueiro.png",
       vida: 120,
       ataque: 15,
-      defesa: 10,
+      defesa: 10
     },
-
     {
       id: "gigante-guerreiro",
       nome: "O Gigante Guerreiro",
       imagem: "../Imagens/Personagens/Gigante_Cavaleiro.png",
       vida: 150,
       ataque: 20,
-      defesa: 15,
+      defesa: 15
     },
-
     {
       id: "cavaleiro",
       nome: "Cavaleiro",
       imagem: "../Imagens/Personagens/Cavaleiro_Sombrio.png",
       vida: 130,
       ataque: 17,
-      defesa: 15,
+      defesa: 15
     },
-
     {
       id: "alquimista",
       nome: "A Alquimista",
       imagem: "../Imagens/Personagens/Alquimista.png",
       vida: 110,
       ataque: 18,
-      defesa: 10,
-    },
+      defesa: 10
+    }
   ];
 
   // =========================================
-  // SORTEAR HERÓI MAIS FORTE
+  // SORTEAR HERÓI FORTALECIDO
   // =========================================
 
   function sortearHeroi() {
     const indice = Math.floor(Math.random() * catalogoHerois.length);
+    const heroi = { ...catalogoHerois[indice] };
 
-    const sorteado = {
-      ...catalogoHerois[indice],
-    };
+    heroi.vida = Math.round(
+      heroi.vida * MULTIPLICADOR_VIDA_HEROI
+    );
 
-    // AUMENTO DE DIFICULDADE DA ARENA II
-    sorteado.vida = Math.round(sorteado.vida * MULTIPLICADOR_VIDA_HEROI);
+    heroi.ataque = Math.round(
+      heroi.ataque * MULTIPLICADOR_ATAQUE_HEROI
+    );
 
-    sorteado.ataque = Math.round(sorteado.ataque * MULTIPLICADOR_ATAQUE_HEROI);
+    heroi.defesa = Math.round(
+      heroi.defesa * MULTIPLICADOR_DEFESA_HEROI
+    );
 
-    sorteado.defesa = Math.round(sorteado.defesa * MULTIPLICADOR_DEFESA_HEROI);
-
-    return sorteado;
+    return heroi;
   }
 
   // =========================================
   // PERSONAGENS DA BATALHA
   // =========================================
 
-  let vilao = obterVilaoSelecionado();
-
+  const vilao = obterVilaoSelecionado();
   if (!vilao) return;
 
-  let heroi = sortearHeroi();
+  const heroi = sortearHeroi();
 
   vilao.vidaAtual = vilao.vida;
   heroi.vidaAtual = heroi.vida;
@@ -362,13 +413,13 @@ document.addEventListener("DOMContentLoaded", () => {
     const url = new URL(caminho, document.baseURI).href;
 
     elemento.onerror = () => {
-      console.error("Imagem não encontrada:", url);
+      console.error(`Imagem de ${nome} não encontrada:`, url);
       elemento.onerror = null;
       elemento.alt = `Imagem de ${nome} não encontrada`;
     };
 
     elemento.onload = () => {
-      console.log("Imagem carregada:", nome);
+      console.log(`Imagem carregada: ${nome}`);
     };
 
     elemento.src = url;
@@ -400,25 +451,28 @@ document.addEventListener("DOMContentLoaded", () => {
   // =========================================
 
   function atualizarVida() {
-    vidaVilaoTexto.textContent = `${vilao.vidaAtual} / ${vilao.vida}`;
+    vidaVilaoTexto.textContent =
+      `${vilao.vidaAtual} / ${vilao.vida}`;
 
-    vidaHeroiTexto.textContent = `${heroi.vidaAtual} / ${heroi.vida}`;
+    vidaHeroiTexto.textContent =
+      `${heroi.vidaAtual} / ${heroi.vida}`;
 
-    vidaVilaoBarra.style.width = `${Math.max(0, (vilao.vidaAtual / vilao.vida) * 100)}%`;
+    vidaVilaoBarra.style.width =
+      `${Math.max(0, (vilao.vidaAtual / vilao.vida) * 100)}%`;
 
-    vidaHeroiBarra.style.width = `${Math.max(0, (heroi.vidaAtual / heroi.vida) * 100)}%`;
+    vidaHeroiBarra.style.width =
+      `${Math.max(0, (heroi.vidaAtual / heroi.vida) * 100)}%`;
   }
 
   carregarPersonagens();
 
   // =========================================
-  // REGISTRO DE BATALHA
+  // REGISTRO E MENSAGENS
   // =========================================
 
   function registrarMensagem(mensagem) {
     const p = document.createElement("p");
     p.textContent = mensagem;
-
     registroBatalha.appendChild(p);
     registroBatalha.scrollTop = registroBatalha.scrollHeight;
   }
@@ -452,24 +506,24 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   function mostrarDano(elemento, valor, cura = false) {
-    const dano = document.createElement("div");
+    const indicador = document.createElement("div");
 
-    dano.className = "dano-animado";
+    indicador.className = "dano-animado";
 
     if (cura) {
-      dano.classList.add("dano-cura");
-      dano.textContent = `+${valor}`;
+      indicador.classList.add("dano-cura");
+      indicador.textContent = `+${valor}`;
     } else {
-      dano.textContent = `-${valor}`;
+      indicador.textContent = `-${valor}`;
     }
 
-    elemento.appendChild(dano);
+    elemento.appendChild(indicador);
 
-    setTimeout(() => dano.remove(), 1200);
+    setTimeout(() => indicador.remove(), 1200);
   }
 
   // =========================================
-  // CALCULAR DANO
+  // DANO
   // =========================================
 
   function calcularDano(atacante, defensor) {
@@ -510,28 +564,23 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     try {
-      const itens = JSON.parse(localStorage.getItem("inventarioItens") || "[]");
-
-      const pocao = itens.find(
-        (item) => item.nome && item.nome.toLowerCase().includes("cura"),
+      const itens = JSON.parse(
+        localStorage.getItem("inventarioItens") || "[]"
       );
 
-      return pocao ? Math.max(0, Number(pocao.quantidade) || 0) : 0;
+      const pocao = itens.find(
+        (item) =>
+          item.nome &&
+          item.nome.toLowerCase().includes("cura")
+      );
+
+      return pocao
+        ? Math.max(0, Number(pocao.quantidade) || 0)
+        : 0;
     } catch (erro) {
       console.warn("Erro ao ler poções:", erro);
+      return 0;
     }
-
-    return 0;
-  }
-
-  function atualizarPocoes() {
-    quantidadePocao.textContent = obterQuantidadePocoes();
-
-    btnCurar.disabled =
-      obterQuantidadePocoes() <= 0 ||
-      batalhaFinalizada ||
-      batalhaEmAndamento ||
-      !turnoJogador;
   }
 
   function consumirPocao() {
@@ -547,7 +596,11 @@ document.addEventListener("DOMContentLoaded", () => {
         return true;
       }
 
-      if (pocao && typeof pocao === "object" && Number(pocao.quantidade) > 0) {
+      if (
+        pocao &&
+        typeof pocao === "object" &&
+        Number(pocao.quantidade) > 0
+      ) {
         pocao.quantidade--;
         salvarEstado(estado);
         return true;
@@ -571,19 +624,24 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     try {
-      const itens = JSON.parse(localStorage.getItem("inventarioItens") || "[]");
+      const itens = JSON.parse(
+        localStorage.getItem("inventarioItens") || "[]"
+      );
 
       const pocao = itens.find(
         (item) =>
           item.nome &&
           item.nome.toLowerCase().includes("cura") &&
-          Number(item.quantidade) > 0,
+          Number(item.quantidade) > 0
       );
 
       if (pocao) {
         pocao.quantidade--;
 
-        localStorage.setItem("inventarioItens", JSON.stringify(itens));
+        localStorage.setItem(
+          "inventarioItens",
+          JSON.stringify(itens)
+        );
 
         return true;
       }
@@ -594,24 +652,40 @@ document.addEventListener("DOMContentLoaded", () => {
     return false;
   }
 
+  function atualizarPocoes() {
+    quantidadePocao.textContent = obterQuantidadePocoes();
+
+    btnCurar.disabled =
+      obterQuantidadePocoes() <= 0 ||
+      batalhaFinalizada ||
+      batalhaEmAndamento ||
+      !turnoJogador;
+  }
+
   // =========================================
   // BOTÕES
   // =========================================
 
   function atualizarBotoes() {
-    const bloqueado = batalhaFinalizada || batalhaEmAndamento || !turnoJogador;
+    const bloqueado =
+      batalhaFinalizada ||
+      batalhaEmAndamento ||
+      !turnoJogador;
 
     btnAtacar.disabled = bloqueado;
-
     atualizarPocoes();
   }
 
   // =========================================
-  // ATAQUE DO JOGADOR: VILÃO
+  // ATAQUE DO VILÃO
   // =========================================
 
   function atacar() {
-    if (batalhaFinalizada || batalhaEmAndamento || !turnoJogador) return;
+    if (
+      batalhaFinalizada ||
+      batalhaEmAndamento ||
+      !turnoJogador
+    ) return;
 
     batalhaEmAndamento = true;
     atualizarBotoes();
@@ -628,10 +702,12 @@ document.addEventListener("DOMContentLoaded", () => {
     atualizarVida();
 
     mostrarMensagem(
-      `${vilao.nome} atacou ${heroi.nome} e causou ${dano} de dano!`,
+      `${vilao.nome} atacou ${heroi.nome} e causou ${dano} de dano!`
     );
 
-    registrarMensagem(`${vilao.nome} causou ${dano} de dano em ${heroi.nome}.`);
+    registrarMensagem(
+      `${vilao.nome} causou ${dano} de dano em ${heroi.nome}.`
+    );
 
     if (heroi.vidaAtual <= 0) {
       finalizarBatalha(true);
@@ -645,7 +721,7 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   // =========================================
-  // CONTRA-ATAQUE DO HERÓI
+  // CONTRA-ATAQUE AUTOMÁTICO DO HERÓI
   // =========================================
 
   function turnoHeroi() {
@@ -663,10 +739,12 @@ document.addEventListener("DOMContentLoaded", () => {
     atualizarVida();
 
     mostrarMensagem(
-      `${heroi.nome} contra-atacou e causou ${dano} de dano em ${vilao.nome}!`,
+      `${heroi.nome} contra-atacou e causou ${dano} de dano em ${vilao.nome}!`
     );
 
-    registrarMensagem(`${heroi.nome} causou ${dano} de dano em ${vilao.nome}.`);
+    registrarMensagem(
+      `${heroi.nome} causou ${dano} de dano em ${vilao.nome}.`
+    );
 
     if (vilao.vidaAtual <= 0) {
       finalizarBatalha(false);
@@ -675,7 +753,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
     turnoJogador = true;
     batalhaEmAndamento = false;
-
     atualizarBotoes();
   }
 
@@ -684,7 +761,11 @@ document.addEventListener("DOMContentLoaded", () => {
   // =========================================
 
   function curar() {
-    if (batalhaFinalizada || batalhaEmAndamento || !turnoJogador) return;
+    if (
+      batalhaFinalizada ||
+      batalhaEmAndamento ||
+      !turnoJogador
+    ) return;
 
     if (vilao.vidaAtual >= vilao.vida) {
       mostrarMensagem("Sua vida já está cheia!");
@@ -707,7 +788,10 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const vidaAntes = vilao.vidaAtual;
 
-    vilao.vidaAtual = Math.min(vilao.vida, vilao.vidaAtual + CURA_POCAO);
+    vilao.vidaAtual = Math.min(
+      vilao.vida,
+      vilao.vidaAtual + CURA_POCAO
+    );
 
     const recuperada = vilao.vidaAtual - vidaAntes;
 
@@ -716,10 +800,12 @@ document.addEventListener("DOMContentLoaded", () => {
     atualizarVida();
     atualizarPocoes();
 
-    mostrarMensagem(`${vilao.nome} recuperou ${recuperada} pontos de vida!`);
+    mostrarMensagem(
+      `${vilao.nome} recuperou ${recuperada} pontos de vida!`
+    );
 
     registrarMensagem(
-      `${vilao.nome} utilizou uma poção e recuperou ${recuperada} de vida.`,
+      `${vilao.nome} utilizou uma poção e recuperou ${recuperada} de vida.`
     );
 
     turnoJogador = false;
@@ -746,23 +832,30 @@ document.addEventListener("DOMContentLoaded", () => {
 
       tituloResultado.textContent = "VITÓRIA!";
 
-      textoResultado.textContent = `Você derrotou ${heroi.nome} com ${vilao.nome}! Recebeu ${RECOMPENSA} moedas.`;
+      textoResultado.textContent =
+        `Você derrotou ${heroi.nome} com ${vilao.nome}! Recebeu ${RECOMPENSA} moedas.`;
 
       adicionarMoedas(RECOMPENSA);
 
-      registrarMensagem(`VITÓRIA! Você recebeu ${RECOMPENSA} moedas.`);
+      registrarMensagem(
+        `VITÓRIA! Você recebeu ${RECOMPENSA} moedas.`
+      );
 
       btnProxima.style.display = "block";
       btnReiniciar.style.display = "none";
 
-      localStorage.setItem("arenaVilaoIIConcluida", "true");
+      localStorage.setItem(
+        "arenaVilaoIIConcluida",
+        "true"
+      );
     } else {
       resultadoBatalha.classList.remove("vitoria");
       resultadoBatalha.classList.add("derrota");
 
       tituloResultado.textContent = "DERROTA!";
 
-      textoResultado.textContent = `${vilao.nome} foi derrotado por ${heroi.nome}. Tente novamente!`;
+      textoResultado.textContent =
+        `${vilao.nome} foi derrotado por ${heroi.nome}. Tente novamente!`;
 
       registrarMensagem("Você foi derrotado!");
 
@@ -772,16 +865,12 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   // =========================================
-  // REINICIAR
+  // REINICIAR E NAVEGAR
   // =========================================
 
   function reiniciarBatalha() {
     location.reload();
   }
-
-  // =========================================
-  // NAVEGAÇÃO
-  // =========================================
 
   function voltarViloes() {
     window.location.href = "../TelaViloes.html";
@@ -798,24 +887,22 @@ document.addEventListener("DOMContentLoaded", () => {
   if (musicaArena) {
     musicaArena.volume = 0.3;
 
-    const configuracoes = localStorage.getItem("lastKingdomSettings");
-
     let musicaAtivada = true;
 
-    if (configuracoes) {
-      try {
-        const dados = JSON.parse(configuracoes);
+    try {
+      const configuracoes = JSON.parse(
+        localStorage.getItem("lastKingdomSettings") || "{}"
+      );
 
-        if (dados.musica !== undefined) {
-          musicaAtivada = dados.musica;
-        }
-
-        if (dados.musicaHabilitada !== undefined) {
-          musicaAtivada = dados.musicaHabilitada;
-        }
-      } catch (erro) {
-        console.warn("Configurações de música inválidas.");
+      if (configuracoes.musica !== undefined) {
+        musicaAtivada = configuracoes.musica;
       }
+
+      if (configuracoes.musicaHabilitada !== undefined) {
+        musicaAtivada = configuracoes.musicaHabilitada;
+      }
+    } catch (erro) {
+      console.warn("Configurações de música inválidas.");
     }
 
     if (musicaAtivada) {
@@ -824,15 +911,11 @@ document.addEventListener("DOMContentLoaded", () => {
       });
     }
 
-    document.addEventListener(
-      "click",
-      () => {
-        if (musicaAtivada && musicaArena.paused) {
-          musicaArena.play().catch(() => {});
-        }
-      },
-      { once: true },
-    );
+    document.addEventListener("click", () => {
+      if (musicaAtivada && musicaArena.paused) {
+        musicaArena.play().catch(() => { });
+      }
+    }, { once: true });
   }
 
   // =========================================
@@ -841,9 +924,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   btnAtacar.addEventListener("click", atacar);
   btnCurar.addEventListener("click", curar);
-
   btnReiniciar.addEventListener("click", reiniciarBatalha);
-
   btnProxima.addEventListener("click", irParaArenaIII);
 
   if (btnVoltarViloes) {
@@ -858,16 +939,20 @@ document.addEventListener("DOMContentLoaded", () => {
   // INÍCIO DA ARENA II
   // =========================================
 
-  registrarMensagem(`Você entrou na segunda arena controlando ${vilao.nome}!`);
-
-  registrarMensagem(`${heroi.nome} foi sorteado como seu adversário.`);
+  registrarMensagem(
+    `Você entrou na segunda arena controlando ${vilao.nome}!`
+  );
 
   registrarMensagem(
-    "ATENÇÃO: este herói está mais forte do que os adversários da primeira arena!",
+    `${heroi.nome} foi sorteado como seu adversário.`
+  );
+
+  registrarMensagem(
+    "ATENÇÃO: este herói está mais forte do que os adversários da primeira arena!"
   );
 
   mostrarMensagem(
-    `${vilao.nome}, prepare-se! ${heroi.nome} será um adversário mais difícil!`,
+    `${vilao.nome}, prepare-se! ${heroi.nome} será um adversário mais difícil!`
   );
 
   atualizarBotoes();

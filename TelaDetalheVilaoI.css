@@ -553,3 +553,47 @@ body {
     }
 
 }
+
+/* =====================================
+   CENÁRIO MEDIEVAL
+===================================== */
+
+.cenario {
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+
+    background-image:
+        url("./Imagens/Cenários/Altar medieval em pixel art.png");
+
+    /* Mantém o altar centralizado e proporcional */
+    background-position: center center;
+    background-repeat: no-repeat;
+    background-size: cover;
+}
+
+
+/* =====================================
+   ESPAÇO DO PERSONAGEM
+===================================== */
+
+.personagem-slot {
+    position: absolute;
+
+    /* Centraliza no meio da tela (onde está a plataforma) */
+    left: 50%;
+    transform: translateX(-50%);
+
+    /* Sobe o personagem para os pés pisarem na superfície do altar */
+    bottom: 18%;
+
+    width: 38%;
+    height: 72%;
+
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+
+    z-index: 1;
+    pointer-events: none;
+}
