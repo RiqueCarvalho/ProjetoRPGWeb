@@ -1,34 +1,43 @@
+document.addEventListener("DOMContentLoaded", () => {
 
-const botaoVoltar = document.getElementById("voltar");
-const botaoEscolher = document.getElementById("escolher");
+    const botaoVoltar = document.getElementById("voltar");
+    const botaoEscolher = document.getElementById("escolher");
 
-// Botão voltar
-if (botaoVoltar) {
-    botaoVoltar.addEventListener("click", () => {
-        window.history.back();
-    });
-}
+    // =====================================
+    // BOTÃO VOLTAR
+    // =====================================
 
-// Botão escolher
-if (botaoEscolher) {
+    if (botaoVoltar) {
+        botaoVoltar.addEventListener("click", () => {
+            window.history.back();
+        });
+    }
 
-    botaoEscolher.addEventListener("click", () => {
+    // =====================================
+    // BOTÃO ESCOLHER
+    // =====================================
 
-        // Salva a personagem escolhida
-        localStorage.setItem("personagemSelecionado", "Atiradora");
-        localStorage.setItem("personagemSelecionadoId", "atiradora");
-        localStorage.setItem("personagemSelecionadoNome", "Atiradora");
-        localStorage.setItem("heroiSelecionado", "Atiradora");
+    if (botaoEscolher) {
 
-        // Efeito de transição
-        document.body.style.transition = "opacity 0.8s ease";
-        document.body.style.opacity = "0";
+        botaoEscolher.addEventListener("click", () => {
 
-        // Redireciona para a tela de carregamento 6
-        setTimeout(() => {
-            window.location.href = "Carregamento6.html";
-        }, 800);
+            // Salva a personagem escolhida
+            localStorage.setItem("personagemSelecionado", "Atiradora");
+            localStorage.setItem("personagemSelecionadoId", "atiradora");
+            localStorage.setItem("personagemSelecionadoNome", "Atiradora");
+            localStorage.setItem("heroiSelecionado", "Atiradora");
 
-    });
+            // Efeito de transição
+            document.body.style.transition = "opacity 0.8s ease";
+            document.body.style.opacity = "0";
 
-}
+            // Redireciona para o carregamento
+            setTimeout(() => {
+                window.location.href = "Carregamento6.html";
+            }, 800);
+
+        });
+
+    }
+
+});

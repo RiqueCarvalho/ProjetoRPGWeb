@@ -13,7 +13,7 @@ let concluido = false;
 function animarCarregamento(tempo) {
 
     if (!progresso || !mago || !areaBarra || !barra || !texto) {
-        console.error("Confira os elementos do Carregamento6.html.");
+        console.error("Confira os elementos do Carregamento7.html.");
         return;
     }
 
@@ -47,13 +47,15 @@ function animarCarregamento(tempo) {
 
         concluido = true;
 
+        // Imagem do mago sorrindo
         mago.src = "./Imagens/Elementos_gráficos/mago-sorrindo.png";
         mago.alt = "Professor mago sorrindo";
 
         texto.textContent = "A jornada começa agora...";
 
+        // Encaminha para a Arena I
         setTimeout(() => {
-            window.location.href = "./the-last-kingdom-com-creditos.html";
+            window.location.href = "./Arenas/ArenaI.html";
         }, 1000);
     }
 }

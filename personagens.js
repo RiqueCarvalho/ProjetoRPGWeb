@@ -107,6 +107,20 @@ window.CatalogoJogo = {
 
     ],
 
+    // NORMALIZA NOMES E IDENTIFICADORES
+
+    normalizarTexto(texto) {
+
+        return String(texto || "")
+            .normalize("NFD")
+            .replace(/[\u0300-\u036f]/g, "")
+            .toLowerCase()
+            .replace(/^(a|o)\s+/, "")
+            .trim()
+            .replace(/\s+/g, "-");
+
+    },
+
     // LOCALIZA O HERÓI ESCOLHIDO
 
     obterHeroi() {
@@ -120,38 +134,43 @@ window.CatalogoJogo = {
             localStorage.getItem("heroiSelecionado");
 
         // Primeiro procura pelo identificador.
-        if (escolhaId && this.herois[escolhaId]) {
-            return this.herois[escolhaId];
+
+        if (escolhaId) {
+
+            const idNormalizado = this.normalizarTexto(escolhaId);
+
+            if (this.herois[idNormalizado]) {
+                return this.herois[idNormalizado];
+            }
+
         }
 
         // Caso não encontre, procura pelo nome.
+
         if (escolhaNome) {
 
-            const normalizar = (texto) => {
-                return texto
-                    .normalize("NFD")
-                    .replace(/[\u0300-\u036f]/g, "")
-                    .toLowerCase()
-                    .replace(/^a\s+/, "")
-                    .trim();
-            };
-
-            const nomeNormalizado = normalizar(escolhaNome);
+            const nomeNormalizado =
+                this.normalizarTexto(escolhaNome);
 
             const encontrado = Object.values(this.herois).find(personagem => {
 
-                return normalizar(personagem.nome) === nomeNormalizado ||
-                    normalizar(personagem.id) === nomeNormalizado ||
-                    normalizar(personagem.nome.replace(/^O\s+/i, "")) === nomeNormalizado;
+                return this.normalizarTexto(personagem.nome) === nomeNormalizado ||
+                    this.normalizarTexto(personagem.id) === nomeNormalizado;
 
             });
 
             if (encontrado) {
                 return encontrado;
             }
+
         }
 
+        console.error("Herói não encontrado!");
+        console.log("ID salvo:", escolhaId);
+        console.log("Nome salvo:", escolhaNome);
+
         return null;
+
     },
 
     // SORTEIA UM VILÃO ALEATÓRIO
@@ -163,6 +182,7 @@ window.CatalogoJogo = {
         );
 
         return this.viloes[indice];
+
     }
 
 };

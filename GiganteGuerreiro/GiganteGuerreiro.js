@@ -1,21 +1,29 @@
+document.addEventListener("DOMContentLoaded", () => {
 
-const btnEscolher = document.getElementById("escolher");
+    const btnEscolher = document.getElementById("btnEscolher");
 
-btnEscolher.addEventListener("click", () => {
+    if (!btnEscolher) {
+        console.error("Botão de escolher personagem não encontrado!");
+        return;
+    }
 
-    // Salva o personagem escolhido
-    localStorage.setItem("personagemSelecionado", "Gigante Guerreiro");
-    localStorage.setItem("personagemSelecionadoId", "gigante-guerreiro");
-    localStorage.setItem("personagemSelecionadoNome", "Gigante Guerreiro");
-    localStorage.setItem("heroiSelecionado", "Gigante Guerreiro");
+    btnEscolher.addEventListener("click", () => {
 
-    // Efeito de transição
-    document.body.style.transition = "opacity 0.8s ease";
-    document.body.style.opacity = "0";
+        // Salva o personagem escolhido
+        localStorage.setItem("personagemSelecionado", "Gigante Guerreiro");
+        localStorage.setItem("personagemSelecionadoId", "gigante-guerreiro");
+        localStorage.setItem("personagemSelecionadoNome", "Gigante Guerreiro");
+        localStorage.setItem("heroiSelecionado", "Gigante Guerreiro");
 
-    // Vai para a tela de carregamento
-    setTimeout(() => {
-        window.location.href = "Carregamento4.html";
-    }, 800);
+        // Efeito de transição
+        document.body.style.transition = "opacity 0.8s ease";
+        document.body.style.opacity = "0";
+
+        // Vai para a tela de carregamento
+        setTimeout(() => {
+            window.location.href = "Carregamento4.html";
+        }, 800);
+
+    });
 
 });

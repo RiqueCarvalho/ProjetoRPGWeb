@@ -10,8 +10,8 @@ document.addEventListener("DOMContentLoaded", () => {
     // Chave exclusiva da Arena III.
     const CHAVE_VITORIA = "arenaIII_vitoria_registrada";
 
-    // Tela de créditos e história.
-    const PAGINA_CREDITOS = "../the-last-kingdom-com-creditos.html";
+    // Próxima arena.
+    const PAGINA_PROXIMA_ARENA = "ArenaIV.html";
 
     // ==========================================
     // ELEMENTOS HTML
@@ -543,7 +543,7 @@ document.addEventListener("DOMContentLoaded", () => {
     function continuarHistoria() {
         if (!vitoriaRegistrada || !batalhaFinalizada) return;
 
-        window.location.href = PAGINA_CREDITOS;
+        window.location.href = PAGINA_PROXIMA_ARENA;
     }
 
     // ==========================================

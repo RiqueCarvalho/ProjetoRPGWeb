@@ -53,7 +53,10 @@ function animarCarregamento(tempo) {
         texto.textContent = "A jornada começa agora...";
 
         setTimeout(() => {
-            window.location.href = "../the-last-kingdom-com-creditos.html";
+
+            // Direciona para a primeira arena normal dos heróis
+            window.location.href = "../Arenas/ArenaI.html";
+
         }, 1000);
     }
 }

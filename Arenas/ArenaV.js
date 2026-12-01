@@ -1,4 +1,3 @@
-
 document.addEventListener("DOMContentLoaded", () => {
 
     // ==========================================
@@ -13,15 +12,14 @@ document.addEventListener("DOMContentLoaded", () => {
 
     // ==========================================
     // CHEFÃO FINAL
-    // ALTERE OS DADOS CONFORME DESEJAR
     // ==========================================
 
     const CHEFAO_FINAL = {
         nome: "Chefão Final",
         imagem: "ChefaoV.png",
         vida: 500,
-        ataque: 50,
-        defesa: 20
+        ataque: 8,
+        defesa: 5
     };
 
     // ==========================================

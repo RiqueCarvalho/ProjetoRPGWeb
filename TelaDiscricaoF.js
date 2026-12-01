@@ -1,9 +1,22 @@
-
 document.addEventListener("DOMContentLoaded", () => {
 
+    const botaoVoltar = document.getElementById("voltar");
     const botaoEscolher = document.getElementById("escolher");
 
-    // Botão escolher personagem
+    // =====================================
+    // BOTÃO VOLTAR
+    // =====================================
+
+    if (botaoVoltar) {
+        botaoVoltar.addEventListener("click", () => {
+            window.history.back();
+        });
+    }
+
+    // =====================================
+    // BOTÃO ESCOLHER
+    // =====================================
+
     if (botaoEscolher) {
 
         botaoEscolher.addEventListener("click", () => {
@@ -18,7 +31,7 @@ document.addEventListener("DOMContentLoaded", () => {
             document.body.style.transition = "opacity 0.8s ease";
             document.body.style.opacity = "0";
 
-            // Redireciona para o carregamento 7
+            // Redireciona para o carregamento
             setTimeout(() => {
                 window.location.href = "Carregamento7.html";
             }, 800);

@@ -8,7 +8,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const RECOMPENSA_VITORIA = 500;
     const CHAVE_VITORIA = "arenaI_vitoria_registrada";
 
-    const PAGINA_CREDITOS = "../the-last-kingdom-com-creditos.html";
+    const PAGINA_PROXIMA_ARENA = "ArenaII.html";
 
     // ==========================================
     // ELEMENTOS HTML
@@ -323,7 +323,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
         atualizarMoedas();
 
-        // O botão agora leva para a tela de créditos.
+        // Botão para continuar na Arena II.
         elementos.btnProxima.hidden = false;
         elementos.btnReiniciar.hidden = true;
 
@@ -541,7 +541,7 @@ document.addEventListener("DOMContentLoaded", () => {
     function continuarHistoria() {
         if (!vitoriaRegistrada || !batalhaFinalizada) return;
 
-        window.location.href = PAGINA_CREDITOS;
+        window.location.href = PAGINA_PROXIMA_ARENA;
     }
 
     // ==========================================
