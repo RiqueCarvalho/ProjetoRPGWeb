@@ -340,33 +340,36 @@ document.addEventListener("DOMContentLoaded", () => {
       id: "arqueiro",
       nome: "Arqueiro",
       imagem: "../Imagens/Personagens/Arqueiro.png",
-      vida: 120,
-      ataque: 15,
-      defesa: 10
+      vida: 1200,
+      ataque: 80,
+      defesa: 30
     },
+
     {
       id: "gigante-guerreiro",
       nome: "O Gigante Guerreiro",
       imagem: "../Imagens/Personagens/Gigante_Cavaleiro.png",
-      vida: 150,
-      ataque: 20,
-      defesa: 15
+      vida: 1000,
+      ataque: 70,
+      defesa: 35
     },
+
     {
       id: "cavaleiro",
       nome: "Cavaleiro",
       imagem: "../Imagens/Personagens/Cavaleiro_Sombrio.png",
-      vida: 130,
-      ataque: 17,
-      defesa: 15
+      vida: 900,
+      ataque: 110,
+      defesa: 85
     },
+
     {
       id: "alquimista",
       nome: "A Alquimista",
       imagem: "../Imagens/Personagens/Alquimista.png",
-      vida: 110,
-      ataque: 18,
-      defesa: 10
+      vida: 1100,
+      ataque: 90,
+      defesa: 90
     }
   ];
 
